@@ -103,7 +103,9 @@ app.use((err , req , res, next)=>{
     // res.status(statusCode).send(message);
 });
 
-
+app.get("/", (req, res) => {
+    res.redirect("/listings");
+});
 
 app.all("*path" , (req, res, next)=>{
     next(new ExpressError(404, "Page Not Found!"));
