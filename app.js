@@ -96,12 +96,6 @@ app.use("/listings/:id/reviews" , reviewRouter);
 app.use("/" , userRouter);
 
 
-// custom error handler
-app.use((err , req , res, next)=>{
-    let {statusCode= 500 , message="Something went Wrong"} = err;
-    res.status(statusCode).render("listings/error.ejs" , {err});
-    // res.status(statusCode).send(message);
-});
 
 app.get("/", (req, res) => {
     res.redirect("/listings");
@@ -109,6 +103,13 @@ app.get("/", (req, res) => {
 
 app.all("*path" , (req, res, next)=>{
     next(new ExpressError(404, "Page Not Found!"));
+});
+
+// custom error handler
+app.use((err , req , res, next)=>{
+    let {statusCode= 500 , message="Something went Wrong"} = err;
+    res.status(statusCode).render("listings/error.ejs" , {err});
+    // res.status(statusCode).send(message);
 });
 
 
